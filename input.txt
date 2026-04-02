@@ -1,0 +1,27 @@
+patient Alice
+age 67
+condition critical
+bp high
+assign icu
+
+patient Bob
+age 34
+condition serious
+bp normal
+
+patient Carol
+age 8
+condition stable
+bp low
+assign general
+
+queue
+
+patient David
+age 72
+condition critical
+bp high
+
+status
+
+queue

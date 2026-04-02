@@ -1,0 +1,102 @@
+
++======================================+
+|   Hospital Patient Triage Compiler   |
++======================================+
+Enter triage rules (Ctrl+D to finish):
+  AST: (patient -> Alice)
+
+══════════════════════════════════════
+  Patient Registered: Alice
+══════════════════════════════════════
+  AST: (age -> value)
+  Age recorded: 67  <- [SENIOR - elevated priority]
+  AST: (condition -> critical)
+  Condition: CRITICAL !
+  AST: (bp -> high)
+  Blood Pressure: HIGH !
+  AST: (assign -> icu)
+  Ward Assignment: ICU
+
+  [AUTO-TRIAGE] Evaluating patient: Alice
+  *** OVERRIDE: Senior + Critical -> Escalated to ICU ***
+  AST: (patient -> Bob)
+
+══════════════════════════════════════
+  Patient Registered: Bob
+══════════════════════════════════════
+  AST: (age -> value)
+  Age recorded: 34
+  AST: (condition -> serious)
+  Condition: SERIOUS
+  AST: (bp -> normal)
+  Blood Pressure: NORMAL
+
+  [AUTO-TRIAGE] Evaluating patient: Bob
+  [INFO] No manual assignment; defaulting based on condition.
+  => Auto-assigned to: EMERGENCY
+  AST: (patient -> Carol)
+
+══════════════════════════════════════
+  Patient Registered: Carol
+══════════════════════════════════════
+  AST: (age -> value)
+  Age recorded: 8  <- [CHILD - elevated priority]
+  AST: (condition -> stable)
+  Condition: STABLE
+  AST: (bp -> low)
+  Blood Pressure: LOW
+  AST: (assign -> general)
+  Ward Assignment: GENERAL
+  AST: (queue -> report)
+
+  -- Current Queue ---------------------------
+  ICU       : 2 patient(s)
+  Emergency : 1 patient(s)
+  General   : 1 patient(s)
+  -------------------------------------------
+
+  [AUTO-TRIAGE] Evaluating patient: Carol
+  AST: (patient -> David)
+
+══════════════════════════════════════
+  Patient Registered: David
+══════════════════════════════════════
+  AST: (age -> value)
+  Age recorded: 72  <- [SENIOR - elevated priority]
+  AST: (condition -> critical)
+  Condition: CRITICAL !
+  AST: (bp -> high)
+  Blood Pressure: HIGH !
+  AST: (status -> report)
+
+  -- Patient Status --------------------------
+  Name      : David
+  Age       : 72
+  Condition : CRITICAL
+  BP        : HIGH
+  Assigned  : PENDING
+  -------------------------------------------
+  AST: (queue -> report)
+
+  -- Current Queue ---------------------------
+  ICU       : 2 patient(s)
+  Emergency : 1 patient(s)
+  General   : 1 patient(s)
+  -------------------------------------------
+
+  [AUTO-TRIAGE] Evaluating patient: David
+  *** OVERRIDE: Senior + Critical -> Escalated to ICU ***
+
++======================================+
+|        TRIAGE SUMMARY REPORT         |
++======================================+
+  Total Patients Processed : 4
+  -------------------------------------
+  ICU       Ward : 3 patient(s)
+  Emergency Ward : 1 patient(s)
+  General   Ward : 1 patient(s)
+  -------------------------------------
+  [!] ICU is occupied -- alert medical staff!
+  [!] Emergency ward active.
++======================================+
+
